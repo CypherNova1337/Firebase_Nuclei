@@ -9,11 +9,11 @@ The `firebase-discovery.yaml` template intelligently scans for common Firebase s
 
 ## Features
 
-* **Comprehensive Firebase Detection:** Identifies a broad spectrum of Firebase services and related API endpoints.
-* **Precise Matching Logic:** Utilizes `matchers-condition: and` with negative status filters and specific DSL conditions to minimize false positives and confirm findings more reliably.
+* Comprehensive Firebase Detection: Identifies a broad spectrum of Firebase services and related API endpoints.
+* Precise Matching Logic: Utilizes `matchers-condition: and` with negative status filters and specific DSL conditions to minimize false positives and confirm findings more reliably.
 * **Status Code in Output:** Findings now include the HTTP status code of the response, aiding in quicker analysis (e.g., `[status=403]`).
-* **Dynamic Project ID Handling:** Designed to take a direct Firebase Project ID as input for accurate targeting.
-* **Extensive Path Coverage:** Includes numerous common variants for services like Firebase Realtime Database.
+* Dynamic Project ID Handling: Designed to take a direct Firebase Project ID as input for accurate targeting.
+* Extensive Path Coverage: Includes numerous common variants for services like Firebase Realtime Database.
 
 ## Usage
 
@@ -44,24 +44,24 @@ The template performs checks for a wide range of Firebase/GCP services. The `{{p
 
 * **Firebase Realtime Database:**
     * Checks numerous permutations like `https://{{project}}.firebaseio.com/.json`, `https://{{project}}-default-rtdb.firebaseio.com/.json`, `https://{{project}}-dev.firebaseio.com/.json`, `https://dev-{{project}}.firebaseio.com/.json`, `https://{{project}}ios.firebaseio.com/.json`, and their corresponding `.settings/rules.json` paths.
-* **Firebase Hosting:**
+* Firebase Hosting:
     * `https://{{project}}.web.app/`
     * `https://{{project}}.firebaseapp.com/`
 * **Firebase Storage:**
     * `https://firebasestorage.googleapis.com/v0/b/{{project}}.appspot.com/o` (legacy default bucket convention)
     * `https://firebasestorage.googleapis.com/v0/b/{{project}}.firebasestorage.app/o` (default bucket for projects created after Oct 2024)
     * `https://firebasestorage.googleapis.com/v0/b/{{project}}/o` (project ID as bucket name)
-* **Firebase Firestore:**
+* Firebase Firestore:
     * `https://firestore.googleapis.com/v1/projects/{{project}}/databases/(default)/documents/test` (attempts to list a test collection)
-* **Firebase Cloud Functions:**
+* Firebase Cloud Functions:
     * Checks regional endpoints like `https://us-central1-{{project}}.cloudfunctions.net/`, `https://europe-west1-{{project}}.cloudfunctions.net/`, etc.
-* **Firebase App Check:**
+* Firebase App Check:
     * `https://firebaseappcheck.googleapis.com/v1beta/projects/{{project}}/apps`
-* **Firebase Recaptcha Enterprise:**
+* Firebase Recaptcha Enterprise:
     * `https://recaptchaenterprise.googleapis.com/v1beta1/projects/{{project}}/keys`
-* **Firebase Identity Toolkit:**
+* Firebase Identity Toolkit:
     * `https://identitytoolkit.googleapis.com/v2/projects/{{project}}/config`
-* **Firebase Installations:**
+* Firebase Installations:
     * `https://firebaseinstallations.googleapis.com/v1/projects/{{project}}/installations` (POST request)
 
 The template uses a combination of negative status code filtering and DSL expressions (checking for specific status codes like 200, 401, 403, 405 or content in the response body/headers) to identify these services.
@@ -70,17 +70,17 @@ The template uses a combination of negative status code filtering and DSL expres
 
 The following checks were retired because the underlying Google services have been shut down and no longer return useful signal:
 
-* **Firebase Dynamic Links** (`*.page.link`) — service shut down by Google on August 25, 2025.
-* **Firebase Cloud Messaging legacy HTTP API** (`fcm.googleapis.com/fcm/send`) — shut down in June 2024 (superseded by the OAuth-only HTTP v1 API, which is not useful for unauthenticated recon).
-* **Instance ID `batchImport`** (`iid.googleapis.com`) — tied to the retired legacy FCM stack.
+* **Firebase Dynamic Links** (`*.page.link`), service shut down by Google on August 25, 2025.
+* **Firebase Cloud Messaging legacy HTTP API** (`fcm.googleapis.com/fcm/send`), shut down in June 2024 (superseded by the OAuth-only HTTP v1 API, which is not useful for unauthenticated recon).
+* Instance ID `batchImport` (`iid.googleapis.com`) - tied to the retired legacy FCM stack.
 
 ## Important Notes
 
-* **Purpose:** This template is for detection and reconnaissance. Further manual analysis is required to determine actual vulnerabilities or misconfigurations.
+* Purpose: This template is for detection and reconnaissance. Further manual analysis is required to determine actual vulnerabilities or misconfigurations.
 * **Accuracy:** While designed to be more precise, always verify findings. The nature of Firebase means some services might be intentionally public or protected as expected.
 * **Authorization:** **Always obtain proper authorization before scanning any target.**
-* **Ethical Use:** Use this tool responsibly and ethically.
-* **Further Investigation:** For deep analysis, combine Nuclei results with manual testing, analysis of client-side JavaScript code (which often reveals Firebase project configurations), and other reconnaissance techniques.
+* Ethical Use: Use this tool responsibly and ethically.
+* Further Investigation: For deep analysis, combine Nuclei results with manual testing, analysis of client-side JavaScript code (which often reveals Firebase project configurations), and other reconnaissance techniques.
 
 ## Contributing
 
